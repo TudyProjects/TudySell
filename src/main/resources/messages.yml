@@ -1,0 +1,23 @@
+# TudySell Mesaj Yapılandırması
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>Bu komut sadece oyuncular tarafından kullanılabilir.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>Bu komutu kullanmak için yetkin yok.</gray>"
+
+  sold-success:
+    type: ACTIONBAR
+    text: "<white><count></white> <gray>eşya satıldı, <aqua>$<total></aqua> kazandın.</gray>"
+
+  nothing-sold:
+    type: ACTIONBAR
+    text: "<gray>Satılabilir eşya bulunamadı.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudySell yapılandırması ve mesajları yenilendi.</gray>"

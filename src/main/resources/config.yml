@@ -1,0 +1,21 @@
+# TudySell Yapılandırması
+
+storage:
+  type: sqlite
+  file: "data/tudysell.db"
+
+gui:
+  title: "<gray>ꜱᴀᴛɪʟᴀᴄᴀᴋ ᴇşʏᴀʟᴀʀɪ ʙᴜʀᴀʏᴀ ᴋᴏʏ</gray>"
+  rows: 5
+
+sounds:
+  enabled: true
+  sold: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  volume: 0.8
+  pitch: 1.2
+
+# Otomatik Güncelleme (GitHub Releases)
+auto-update: false
+update-checker:
+  enabled: true
+  github-repo: "TudyProjects/TudySell"

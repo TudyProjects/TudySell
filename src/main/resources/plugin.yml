@@ -1,0 +1,28 @@
+name: TudySell
+version: '${version}'
+main: com.tudysmp.tudysell.TudySellPlugin
+api-version: '26.4.1'
+softdepend: [Vault, TudyWorth]
+description: Sandık arayüzüyle TudyWorth değerlerine göre eşya satma ve satış geçmişi eklentisi.
+authors:
+  - tudy314
+commands:
+  sell:
+    description: Satılacak eşyaları bırakacağın sandığı açar.
+    aliases: [satis, sat]
+    usage: /sell
+  hepsinisat:
+    description: Üzerindeki zırhlar hariç tüm envanteri onay alarak satar.
+    aliases: [sellall]
+    usage: /hepsinisat
+  satisgecmisi:
+    description: Satış geçmişini görüntüler.
+    aliases: [sellhistory]
+    usage: /satisgecmisi [oyuncu]
+  tudysell:
+    description: TudySell yönetim komutu.
+    usage: /tudysell reload
+permissions:
+  tudysell.admin:
+    description: TudySell yönetim ve başka oyuncunun satış geçmişine bakma yetkisi.
+    default: op
