@@ -1,0 +1,29 @@
+# TudySell Messages (English)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>This command can only be used by players.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>You do not have permission to use this command.</gray>"
+
+  sold-success:
+    type: ACTIONBAR
+    text: "<gray>Sold <white><count></white> items for <aqua>$<total></aqua>.</gray>"
+
+  nothing-sold:
+    type: ACTIONBAR
+    text: "<gray>No sellable items were found.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudySell configuration and messages reloaded.</gray>"
+
+dialog:
+  sell-all-title: "<white>ꜱᴇʟʟ ᴀʟʟ ɪɴᴠᴇɴᴛᴏʀʏ</white>"
+  sell-all-body: "<gray>Are you sure you want to sell <white><count></white> items from your inventory (excluding armor) for <aqua>$<total></aqua>?</gray>"
+  yes-button: "<green>Yes</green>"
+  no-button: "<red>No</red>"

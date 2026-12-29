@@ -128,11 +128,27 @@ getComponentLogger().info(Component.text("TudySell başarıyla yüklendi! (Depol
     }
 
     private void reloadMessages() {
-        Path path = getDataPath().resolve("messages.yml");
+        ensureLocaleFile("en");
+        ensureLocaleFile("tr");
+        String locale = getConfig().getString("locale", "en").trim().toLowerCase(Locale.ROOT);
+        Path path = getDataPath().resolve("locale").resolve("messages_" + locale + ".yml");
         if (!Files.isRegularFile(path)) {
-            saveResource("messages.yml", false);
+            path = getDataPath().resolve("locale").resolve("messages_en.yml");
         }
         this.messagesConfig = YamlConfiguration.loadConfiguration(path.toFile());
+    }
+
+    private void ensureLocaleFile(String code) {
+        String resource = "locale/messages_" + code + ".yml";
+        Path path = getDataPath().resolve("locale").resolve("messages_" + code + ".yml");
+        if (!Files.isRegularFile(path)) {
+            try {
+                if (getResource(resource) != null) {
+                    saveResource(resource, false);
+                }
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
     }
 
     private void setupEconomy() {
@@ -259,7 +275,7 @@ getComponentLogger().info(Component.text("TudySell başarıyla yüklendi! (Depol
             return;
         }
 
-        ActionButton yesBtn = ActionButton.builder(Component.text("Evet", NamedTextColor.GREEN))
+        ActionButton yesBtn = ActionButton.builder(MM.deserialize(messagesConfig.getString("dialog.yes-button", "<green>Yes</green>")))
                 .width(140)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p) {
@@ -271,7 +287,7 @@ getComponentLogger().info(Component.text("TudySell başarıyla yüklendi! (Depol
                 }, ClickCallback.Options.builder().uses(1).build()))
                 .build();
 
-        ActionButton noBtn = ActionButton.builder(Component.text("Hayır", NamedTextColor.RED))
+        ActionButton noBtn = ActionButton.builder(MM.deserialize(messagesConfig.getString("dialog.no-button", "<red>No</red>")))
                 .width(140)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p) {
@@ -281,12 +297,14 @@ getComponentLogger().info(Component.text("TudySell başarıyla yüklendi! (Depol
                 .build();
 
         Component body = MM.deserialize(
-                "<gray>Üzerindeki zırhlar hariç envanterindeki <white>" + previewItems + "</white> eşyayı\n"
-                        + "<aqua>$" + formatShort(previewMoney) + "</aqua> karşılığında satmak istediğine emin misin?</gray>"
+                messagesConfig.getString("dialog.sell-all-body",
+                        "<gray>Are you sure you want to sell <white><count></white> items from your inventory (excluding armor) for <aqua>$<total></aqua>?</gray>"),
+                Placeholder.unparsed("count", String.valueOf(previewItems)),
+                Placeholder.unparsed("total", formatShort(previewMoney))
         );
 
         Dialog dialog = Dialog.create(builder -> builder.empty()
-                .base(DialogBase.builder(Component.text("ᴛüᴍ ᴇɴᴠᴀɴᴛᴇʀɪ ꜱᴀᴛ", NamedTextColor.WHITE))
+                .base(DialogBase.builder(MM.deserialize(messagesConfig.getString("dialog.sell-all-title", "<white>ꜱᴇʟʟ ᴀʟʟ ɪɴᴠᴇɴᴛᴏʀʏ</white>")))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)

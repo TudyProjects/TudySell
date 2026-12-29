@@ -21,3 +21,9 @@ messages:
   reloaded:
     type: CHAT
     text: "<gray>TudySell yapılandırması ve mesajları yenilendi.</gray>"
+
+dialog:
+  sell-all-title: "<white>ᴛüᴍ ᴇɴᴠᴀɴᴛᴇʀɪ ꜱᴀᴛ</white>"
+  sell-all-body: "<gray>Üzerindeki zırhlar hariç envanterindeki <white><count></white> eşyayı <aqua>$<total></aqua> karşılığında satmak istediğine emin misin?</gray>"
+  yes-button: "<green>Evet</green>"
+  no-button: "<red>Hayır</red>"
